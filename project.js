@@ -56,7 +56,7 @@ function updateThermometer() {
   $(".ground, .ground2")
     .removeClass("temperate dried")
     .addClass("cold");
-} else if (value <= 80) {
+} else if (value <= 90) {
   $(".ground, .ground2")
     .removeClass("cold dried")
     .addClass("temperate");
