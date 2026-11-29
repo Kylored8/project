@@ -29,6 +29,34 @@ $("#HeavyRainButton").click(function () {
   }
 });
 
+$("#snow").toggleClass("hidden");
+let snowVisible = false;
+$("#FallingSnowButton").click(function () {
+  if (snowVisible === false) {
+    $("#snow").toggleClass("hidden");
+    $("#FallingSnowButton").toggleClass("active");
+    snowVisible = true;
+  } else {
+    $("#snow").toggleClass("hidden");
+    $("#FallingSnowButton").toggleClass("active");
+    snowVisible = false;
+  }
+});
+
+$("#foggy").toggleClass("hidden");
+let foggyVisible = false;
+$("#FoggyButton").click(function () {
+  if (foggyVisible === false) {
+    $("#foggy").toggleClass("hidden");
+    $("#FoggyButton").toggleClass("active");
+    foggyVisible = true;
+  } else {
+    $("#foggy").toggleClass("hidden");
+    $("#FoggyButton").toggleClass("active");
+    foggyVisible = false;
+  }
+});
+
 
 const tempSlider = document.getElementById("tempSlider");
 const mercury = document.getElementById("mercury");
@@ -52,7 +80,23 @@ function updateThermometer() {
     );
   });
 
- if (value < 30) {
+  if (value < 30) {
+    $(".ground, .ground2")
+      .removeClass("temperate dried")
+      .addClass("cold");
+  } else if (value <= 80) {
+    $(".ground, .ground2")
+      .removeClass("cold dried")
+      .addClass("temperate");
+  } else {
+    $(".ground, .ground2")
+      .removeClass("cold temperate")
+      .addClass("dried");
+  }
+
+
+}
+if (value < 30) {
   $(".ground, .ground2")
     .removeClass("temperate dried")
     .addClass("cold");
@@ -65,8 +109,14 @@ function updateThermometer() {
     .removeClass("cold temperate")
     .addClass("dried");
 }
-if (value < 30) {$(".mercury-fill, .bulb, .thermometer-input").addClass("cold")
-}else {$(".mercury-fill, .bulb, .thermometer-input").removeClass("cold")}}
+if (value < 30) {
+  $(".mercury-fill, .bulb, .thermometer-input").addClass("cold")
+} else { $(".mercury-fill, .bulb, .thermometer-input").removeClass("cold") }
 tempSlider.addEventListener("input", updateThermometer);
 updateThermometer();
+
+const ground = document.getElementById("ground");
+const ground2 = document.getElementById("ground2");
+const seasonSelector = document.getElementById("Season-Selector");
+
 

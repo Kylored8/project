@@ -2,6 +2,11 @@
     --snow-color: #ffffffe7
 }
 
+html,
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
 
 body {
     background-color: #77c4ff;
@@ -24,6 +29,7 @@ body.night {
     width: 100%;
     overflow-x: auto;
     background-color: rgba(0, 0, 0, 0.8);
+    z-index: 100;
 }
 
 
@@ -288,14 +294,6 @@ body.night {
     left: 5px;
 }
 
-#Foggy {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
 #FoggyButton {
     padding: 0px;
     left: 495px;
@@ -378,6 +376,33 @@ body.night {
     left: 5px;
 }
 
+#FallingSnowButton {
+    padding: 0px;
+    left: 610px;
+    bottom: 30px;
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: rgb(130, 121, 209);
+    border: none;
+    bottom: 10px;
+}
+
+#FallingSnowIcon {
+    padding: 0px;
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: none;
+    bottom: 5px;
+    left: 0px;
+}
+
+#fallingsnowwrapper img {
+    width: 100%;
+    height: 100%;
+}
+
 #StormyDay {
     right: 10px;
     bottom: 40px;
@@ -409,13 +434,19 @@ body.night {
 }
 
 #CloudButton.active {
-    background-color: rgb(150, 43, 43);
+    background-color: rgb(215, 191, 191);
 }
 
 @keyframes thawing {
-    0% {background-color: var(--animation-start-color, #ffffff00);}
-    100% {background-color: #006912;}
+    0% {
+        background-color: var(--animation-start-color, #ffffff00);
+    }
+
+    100% {
+        background-color: #006912;
+    }
 }
+
 .ground {
     background-color: #006912;
     position: fixed;
@@ -425,14 +456,16 @@ body.night {
     height: 1000px;
     border-radius: 50%;
     z-index: -1;
-  }
-  .ground2.temperate {
-    background-color:#006912;
+}
+
+.ground2.temperate {
+    background-color: #006912;
     animation-name: thawing;
     animation-duration: 4s;
 }
-  .ground.temperate {
-    background-color:#006912;
+
+.ground.temperate {
+    background-color: #006912;
     animation-name: thawing;
     animation-duration: 4s;
 }
@@ -481,16 +514,19 @@ body.night {
     background: rgba(235, 248, 255, 0.6);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), inset 0 0 5px rgba(255, 255, 255, 0.8);
 }
+
 .ground.dried {
-   background-color: #E4DC8A;
+    background-color: #E4DC8A;
     animation-name: drying;
     animation-duration: 4s;
 }
+
 .ground2.dried {
-background-color: #E4DC8A;
+    background-color: #E4DC8A;
     animation-name: drying;
     animation-duration: 4s;
 }
+
 @keyframes drying {
     0% {
         background-color: var(--animation-start-color, #006912);
@@ -501,11 +537,13 @@ background-color: #E4DC8A;
     }
 
 }
+
 .ground.cold {
     background-color: #ffffff;
     animation-name: snowing;
     animation-duration: 4s;
 }
+
 .ground2.cold {
     background-color: #ffffff;
     animation-name: snowing;
@@ -522,15 +560,20 @@ background-color: #E4DC8A;
     }
 
 }
+
 .mercury-fill.cold {
     background: linear-gradient(90deg, #2789d9, #53e2ff 55%, #1da7c9);
 }
-.bulb.cold {    background: linear-gradient(90deg, #2789d9, #178ea6 55%, #1da7c9);
+
+.bulb.cold {
+    background: linear-gradient(90deg, #2789d9, #178ea6 55%, #1da7c9);
 }
+
 .thermometer-input.cold::-webkit-slider-thumb {
-        background: #2789d9;
+    background: #2789d9;
 
 }
+
 .mercury-fill {
     position: absolute;
     top: 0;
@@ -605,7 +648,7 @@ background-color: #E4DC8A;
     position: absolute;
     bottom: 50px;
     right: 500px;
-    z-index: 2;
+    z-index: 1000;
     background-color: #c1d5f6;
     padding: 5px;
 }
@@ -618,5 +661,36 @@ background-color: #E4DC8A;
     position: absolute;
     width: 99%;
     height: 82%;
+    z-index: 0;
+}
+
+.ground.summer,
+.ground2.summer {
+    background-color: #E4DC8A;
+}
+
+#snow.hidden {
+    display: none;
+}
+
+#snow.active {
+    display: flex;
+}
+
+#foggy.hidden {
+    display: none;
+}
+
+#foggy.active {
+    display: flex;
+}
+
+#foggy {
+    padding: 0;
+    position: absolute;
+    width: 100%;
+    height: 140%;
+    margin: 0;
+    bottom: 0px;
     z-index: 0;
 }
