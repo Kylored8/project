@@ -91,9 +91,8 @@ function updateThermometer() {
     .removeClass("cold temperate")
     .addClass("dried");
 }
-
-
-}
+if (value < 30) {$(".mercury-fill, .bulb, .thermometer-input").addClass("cold")
+}else {$(".mercury-fill, .bulb, .thermometer-input").removeClass("cold")}}
 tempSlider.addEventListener("input", updateThermometer);
 updateThermometer();
 
