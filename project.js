@@ -29,6 +29,20 @@ $("#HeavyRainButton").click(function () {
   }
 });
 
+$("#lightning").toggleClass("hidden");
+let lightningVisible = false;
+$("#StormyNightButton").click(function () {
+  if (lightningVisible === false) {
+    $("#lightning").toggleClass("hidden");
+    $("#StormyNightButton").toggleClass("active");
+    lightningVisible = true;
+  } else {
+    $("#lightning").toggleClass("hidden");
+    $("#StormyNightButton").toggleClass("active");
+    lightningVisible = false;
+  }
+});
+
 $("#snow").toggleClass("hidden");
 let snowVisible = false;
 $("#FallingSnowButton").click(function () {
