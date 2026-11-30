@@ -656,9 +656,13 @@ body.night {
 #snow.hidden {
     display: none;
 }
-
+#snow {position: absolute;
+    width: 99%;
+    height: 82%;
+    z-index: 10;}
 #snow.active {
-    display: flex;
+    display:block;
+    height:100px;
 }
 
 #foggy.hidden {
@@ -702,7 +706,9 @@ body.night {
 #snow.windy {
     transform: rotate(5 deg);
 }
-
+.tree {
+    bottom:10%;
+}
 #springtree {
     position: absolute;
     height: 100%;
