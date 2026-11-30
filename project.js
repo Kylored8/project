@@ -85,7 +85,7 @@ $("#FoggyButton").click(function () {
 
 //$("#summer").onclick(function () {
 //$(".ground, .ground2")
-// .addClass("summer");
+// .addClass("summerandfall");
 //});
 
 
