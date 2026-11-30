@@ -630,7 +630,7 @@ body.night {
 .Season-Selector {
     position: absolute;
     bottom: 35px;
-    right: 330px;
+    right: 450px;
     z-index: 1000;
     background-color: #c1dff6;
     padding: 20px;
