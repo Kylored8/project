@@ -72,6 +72,21 @@ $("#FoggyButton").click(function () {
 });
 
 
+//$("#WindyButton").click(function () {
+//if (rainVisible === true) {
+//$("rain").toggleClass("windy");
+//}
+//});
+
+
+//const seasonSelect = document.getElementById("seasons");
+
+//$("#summer").onclick(function () {
+//$(".ground, .ground2")
+// .addClass("summer");
+//});
+
+
 const tempSlider = document.getElementById("tempSlider");
 const mercury = document.getElementById("mercury");
 const tempValue = document.getElementById("tempValue");
@@ -92,21 +107,23 @@ function updateThermometer() {
     );
   });
 
- if (value < 30) {
-  $(".ground, .ground2")
-    .removeClass("temperate dried")
-    .addClass("cold");
-} else if (value <= 80) {
-  $(".ground, .ground2")
-    .removeClass("cold dried")
-    .addClass("temperate");
-} else {
-  $(".ground, .ground2")
-    .removeClass("cold temperate")
-    .addClass("dried");
+  if (value < 30) {
+    $(".ground, .ground2")
+      .removeClass("temperate dried")
+      .addClass("cold");
+  } else if (value <= 80) {
+    $(".ground, .ground2")
+      .removeClass("cold dried")
+      .addClass("temperate");
+  } else {
+    $(".ground, .ground2")
+      .removeClass("cold temperate")
+      .addClass("dried");
+  }
+  if (value < 30) {
+    $(".mercury-fill, .bulb, .thermometer-input").addClass("cold")
+  } else { $(".mercury-fill, .bulb, .thermometer-input").removeClass("cold") }
 }
-if (value < 30) {$(".mercury-fill, .bulb, .thermometer-input").addClass("cold")
-}else {$(".mercury-fill, .bulb, .thermometer-input").removeClass("cold")}}
 tempSlider.addEventListener("input", updateThermometer);
 updateThermometer();
 
