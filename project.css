@@ -10,10 +10,12 @@ body {
 
 body {
     background-color: #77c4ff;
+    transition: background-color 4s ease;
 }
 
 body.night {
     background-color: #0b0b3b;
+    transition: background-color 4s ease;
 }
 
 .Weather-Panel {
@@ -307,36 +309,6 @@ body.night {
 }
 
 #FoggyIcon {
-    padding: 0px;
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border: none;
-    bottom: 5px;
-    left: 5px;
-}
-
-#ClearNight {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
-#ClearNightButton {
-    padding: 0px;
-    left: 1060px;
-    bottom: 30px;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-color: black;
-    border: none;
-    bottom: 10px;
-}
-
-#ClearNightIcon {
     padding: 0px;
     position: absolute;
     width: 90px;
@@ -736,4 +708,114 @@ body.night {
     height: 100%;
     width: 100%;
     z-index: 1;
+}
+
+.clock-widget,
+.clock-widget * {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.clock-widget {
+    position: fixed;
+    right: 310px;
+    bottom: 20px;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.clock-container {
+    width: 100px;
+    aspect-ratio: 1;
+    padding: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    touch-action: none;
+}
+
+.clock-container svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.clock-face {
+    fill: #ffffff;
+    stroke: #1e293b;
+    stroke-width: 6;
+}
+
+.tick-minute {
+    stroke: #94a3b8;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+.tick-hour {
+    stroke: #1e293b;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+}
+
+.hour-number {
+    fill: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+.hand-hit-area {
+    stroke: transparent;
+    stroke-width: 24;
+    stroke-linecap: round;
+    cursor: grab;
+}
+
+.hand-hit-area:active {
+    cursor: grabbing;
+}
+
+.hour-hand {
+    stroke: #1e293b;
+    stroke-width: 8;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.minute-hand {
+    stroke: #e11d48;
+    stroke-width: 5;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.center-cap {
+    fill: #1e293b;
+    pointer-events: none;
+}
+
+.center-pin {
+    fill: #e11d48;
+    pointer-events: none;
+}
+
+.clock-widget input[type="time"] {
+    padding: 8px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    color: #1e293b;
+    background: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.hidden {
+    display: none;
 }

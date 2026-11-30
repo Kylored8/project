@@ -127,3 +127,133 @@ function updateThermometer() {
 tempSlider.addEventListener("input", updateThermometer);
 updateThermometer();
 
+(() => {
+  const svg = document.getElementById("clockSvg");
+  const dialMarkers = document.getElementById("dialMarkers");
+  const hourGroup = document.getElementById("hourGroup");
+  const minuteGroup = document.getElementById("minuteGroup");
+  const hourHandle = document.getElementById("hourHandle");
+  const minuteHandle = document.getElementById("minuteHandle");
+  const timeInput = document.getElementById("timeInput");
+
+  const SNAP_MINUTES = 5;
+  let totalMinutes = 7 * 60;
+  let activeHand = null;
+  let lastAngle = 0;
+
+  function buildDial() {
+    for (let i = 0; i < 60; i++) {
+      const angle = i * 6;
+      const isHour = i % 5 === 0;
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", "0");
+      line.setAttribute("y1", isHour ? "-129" : "-131");
+      line.setAttribute("x2", "0");
+      line.setAttribute("y2", isHour ? "-137" : "-136");
+      line.setAttribute("class", isHour ? "tick-hour" : "tick-minute");
+      line.setAttribute("transform", `rotate(${angle})`);
+      dialMarkers.appendChild(line);
+    }
+
+    for (let h = 1; h <= 12; h++) {
+      const rad = ((h * 30) - 90) * (Math.PI / 180);
+      const radius = 114;
+      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      text.setAttribute("x", (Math.cos(rad) * radius).toFixed(2));
+      text.setAttribute("y", (Math.sin(rad) * radius).toFixed(2));
+      text.setAttribute("class", "hour-number");
+      text.textContent = h;
+      dialMarkers.appendChild(text);
+    }
+  }
+
+  function getPointerAngle(event) {
+    const rect = svg.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    let degrees = Math.atan2(event.clientY - centerY, event.clientX - centerX) * (180 / Math.PI) + 90;
+    if (degrees < 0) degrees += 360;
+    return degrees;
+  }
+
+  function updateNightBackground(hour24) {
+    if (hour24 >= 20 || hour24 < 6) {
+      $("body").addClass("night");
+    } else {
+      $("body").removeClass("night");
+    }
+  }
+
+  function render() {
+    const dayMinutes = ((totalMinutes % 1440) + 1440) % 1440;
+    const hours24 = Math.floor(dayMinutes / 60);
+    const minutes = dayMinutes % 60;
+    const hours12 = hours24 % 12;
+
+    updateNightBackground(hours24);
+    hourGroup.setAttribute("transform", `rotate(${(hours12 * 30) + (minutes * 0.5)})`);
+    minuteGroup.setAttribute("transform", `rotate(${minutes * 6})`);
+
+    const formatted = `${String(hours24).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+    if (timeInput.value !== formatted) {
+      timeInput.value = formatted;
+      timeInput.dispatchEvent(new Event("change"));
+    }
+  }
+
+  function startDrag(hand, event) {
+    event.preventDefault();
+    activeHand = hand;
+    lastAngle = getPointerAngle(event);
+    event.target.setPointerCapture(event.pointerId);
+  }
+
+  function onDrag(event) {
+    if (!activeHand) return;
+
+    const currentAngle = getPointerAngle(event);
+    let deltaDegrees = currentAngle - lastAngle;
+    if (deltaDegrees > 180) deltaDegrees -= 360;
+    if (deltaDegrees < -180) deltaDegrees += 360;
+    lastAngle = currentAngle;
+
+    if (activeHand === "hour") {
+      totalMinutes += deltaDegrees * 2;
+    } else if (activeHand === "minute") {
+      totalMinutes += deltaDegrees / 6;
+    }
+
+    const snapped = Math.round(totalMinutes / SNAP_MINUTES) * SNAP_MINUTES;
+    const dayMinutes = ((snapped % 1440) + 1440) % 1440;
+    const hours24 = Math.floor(dayMinutes / 60);
+    const minutes = dayMinutes % 60;
+
+    updateNightBackground(hours24);
+    hourGroup.setAttribute("transform", `rotate(${(hours24 % 12) * 30 + minutes * 0.5})`);
+    minuteGroup.setAttribute("transform", `rotate(${minutes * 6})`);
+    timeInput.value = `${String(hours24).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+  }
+
+  function endDrag() {
+    if (!activeHand) return;
+    totalMinutes = Math.round(totalMinutes / SNAP_MINUTES) * SNAP_MINUTES;
+    activeHand = null;
+    render();
+  }
+
+  hourHandle.addEventListener("pointerdown", (event) => startDrag("hour", event));
+  minuteHandle.addEventListener("pointerdown", (event) => startDrag("minute", event));
+  window.addEventListener("pointermove", onDrag);
+  window.addEventListener("pointerup", endDrag);
+
+  timeInput.addEventListener("input", () => {
+    if (!timeInput.value) return;
+    const [hours, minutes] = timeInput.value.split(":").map(Number);
+    totalMinutes = hours * 60 + minutes;
+    render();
+  });
+
+  buildDial();
+  render();
+})();
+
