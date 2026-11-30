@@ -57,6 +57,34 @@ $("#FallingSnowButton").click(function () {
   }
 });
 
+$("#wind").toggleClass("hidden");
+let windVisible = false;
+$("#WindyButton").click(function () {
+  if (windVisible === false) {
+    $("#wind").toggleClass("hidden");
+    $("#WindyButton").toggleClass("active");
+    windVisible = true;
+  } else {
+    $("#wind").toggleClass("hidden");
+    $("#WindyButton").toggleClass("active");
+    windVisible = false;
+  }
+});
+
+$("#windy").toggleClass("hidden");
+let windyVisible = false;
+$("#WindyButton").click(function () {
+  if (windyVisible === false) {
+    $("#windy").toggleClass("hidden");
+    $("#WindyButton").toggleClass("active");
+    windyVisible = true;
+  } else {
+    $("#windy").toggleClass("hidden");
+    $("#WindyButton").toggleClass("active");
+    windyVisible = false;
+  }
+});
+
 $("#foggy").toggleClass("hidden");
 let foggyVisible = false;
 $("#FoggyButton").click(function () {
