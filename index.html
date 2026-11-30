@@ -55,7 +55,31 @@
       <option value="spring">Spring</option>
       <option value="summer">Summer</option>
       <option value="fall">Fall</option>
+    </select>
   </div>
+
+  <section class="clock-widget" aria-label="Interactive analog clock">
+    <div class="clock-container">
+      <svg id="clockSvg" viewBox="-150 -150 300 300">
+        <circle class="clock-face" cx="0" cy="0" r="142"></circle>
+        <g id="dialMarkers"></g>
+
+        <g id="hourGroup">
+          <line class="hour-hand" x1="0" y1="12" x2="0" y2="-75"></line>
+          <line class="hand-hit-area" id="hourHandle" x1="0" y1="12" x2="0" y2="-80"></line>
+        </g>
+
+        <g id="minuteGroup">
+          <line class="minute-hand" x1="0" y1="16" x2="0" y2="-112"></line>
+          <line class="hand-hit-area" id="minuteHandle" x1="0" y1="16" x2="0" y2="-116"></line>
+        </g>
+
+        <circle class="center-cap" cx="0" cy="0" r="9"></circle>
+        <circle class="center-pin" cx="0" cy="0" r="4"></circle>
+      </svg>
+    </div>
+    <input type="time" id="timeInput" class="hidden" value="03:00" aria-label="Clock time">
+  </section>
 </body>
 
 </html>
