@@ -81,6 +81,8 @@ $("#FoggyButton").click(function () {
 
 //const seasonSelect = document.getElementById("seasons");
 
+//let groundstates = ["winterandspring", "summerandfall"];
+
 //$("#summer").onclick(function () {
 //$(".ground, .ground2")
 // .addClass("summer");

@@ -648,8 +648,8 @@ body.night {
     z-index: 0;
 }
 
-.ground.summer,
-.ground2.summer {
+.ground.summerandfall,
+.ground2.summerandfall {
     background-color: #E4DC8A;
 }
 
