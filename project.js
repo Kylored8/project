@@ -99,17 +99,16 @@ $("#FoggyButton").click(function () {
   }
 });
 
+const rain = document.getElementById("rain");
+const windy = document.getElementsByClassName("windy");
 
-//$("#WindyButton").click(function () {
-//if (rainVisible === true) {
-//$("rain").toggleClass("windy");
-//}
-//});
-
+$("rain").toggleClass("windy");
+$("#WindyButton").click(function () {
+  $("rain").toggleClass("windy");
+  $("#WindyButton").toggleClass("active");
+});
 
 //const seasonSelect = document.getElementById("seasons");
-
-//let groundstates = ["winterandspring", "summerandfall"];
 
 //$("#summer").onclick(function () {
 //$(".ground, .ground2")
