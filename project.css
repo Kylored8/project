@@ -86,43 +86,6 @@ body.night {
     left: 5px;
 }
 
-#CloudyNight {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
-#CloudyNightButton {
-    padding: 0px;
-    left: 150px;
-    bottom: 30px;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-color: rgb(4, 4, 72);
-    border: none;
-    bottom: 10px;
-}
-
-#CloudyNightIcon {
-    padding: 0px;
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border: none;
-    bottom: 5px;
-    left: 5px;
-}
-
-#RainyAfternoon {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
 
 #HeavyRainButton {
     padding: 0px;
@@ -146,124 +109,8 @@ body.night {
     left: 5px;
 }
 
-#PartlyCloudy {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
-#PartlyCloudyButton {
-    padding: 0px;
-    left: 380px;
-    bottom: 30px;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-color: rgb(144, 208, 234);
-    border: none;
-    bottom: 10px;
-}
-
-#PartlyCloudyIcon {
-    padding: 0px;
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border: none;
-    bottom: 5px;
-    left: 5px;
-}
-
-#Sunny {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
-#SunnyButton {
-    padding: 0px;
-    left: 490px;
-    bottom: 30px;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-color: rgb(14, 178, 243);
-    border: none;
-    bottom: 10px;
-}
-
-#SunnyIcon {
-    padding: 0px;
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border: none;
-    bottom: 5px;
-    left: 5px;
-}
-
-#RoughHail {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
-#RoughHailButton {
-    padding: 0px;
-    left: 600px;
-    bottom: 30px;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-color: rgb(231, 222, 222);
-    border: none;
-    bottom: 10px;
-}
-
-#RoughHailIcon {
-    padding: 0px;
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border: none;
-    bottom: 5px;
-    left: 5px;
-}
-
-#SnowDay {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
-#SnowDayButton {
-    padding: 0px;
-    left: 265px;
-    bottom: 30px;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-color: snow;
-    border: none;
-    bottom: 10px;
-}
-
-#SnowDayIcon {
-    padding: 0px;
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border: none;
-    bottom: 5px;
-    left: 5px;
+#HeavyRainButton.active {
+    background-color: rgb(212, 237, 252);
 }
 
 #Windy {
@@ -318,6 +165,10 @@ body.night {
     left: 5px;
 }
 
+#FoggyButton.active {
+    background-color: rgb(148, 192, 237);
+}
+
 #StormyNight {
     right: 10px;
     bottom: 40px;
@@ -333,7 +184,7 @@ body.night {
     position: absolute;
     width: 100px;
     height: 100px;
-    background-color: rgb(92, 92, 6);
+    background-color: rgb(120, 143, 103);
     border: none;
     bottom: 10px;
 }
@@ -346,6 +197,10 @@ body.night {
     border: none;
     bottom: 5px;
     left: 5px;
+}
+
+#StormyNightButton.active {
+    background-color: rgb(145, 167, 147);
 }
 
 #FallingSnowButton {
@@ -370,40 +225,15 @@ body.night {
     left: 0px;
 }
 
+#FallingSnowButton.active {
+    background-color: rgb(173, 168, 220);
+}
+
 #fallingsnowwrapper img {
     width: 100%;
     height: 100%;
 }
 
-#StormyDay {
-    right: 10px;
-    bottom: 40px;
-    border-radius: 50%;
-    color: white;
-    z-index: 999;
-}
-
-#StormyDayButton {
-    padding: 0px;
-    left: 1290px;
-    bottom: 30px;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-color: rgb(183, 183, 96);
-    border: none;
-    bottom: 10px;
-}
-
-#StormyDayIcon {
-    padding: 0px;
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border: none;
-    bottom: 5px;
-    left: 5px;
-}
 
 #CloudButton.active {
     background-color: rgb(215, 191, 191);
@@ -660,6 +490,7 @@ body.night {
 #snow.active {
     display: block;
     height: 100px;
+
 }
 
 #foggy.hidden {
