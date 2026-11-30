@@ -120,7 +120,7 @@ updateThermometer();
   const timeInput = document.getElementById("timeInput");
 
   const SNAP_MINUTES = 5;
-  let totalMinutes = 3 * 60;
+  let totalMinutes = 7 * 60;
   let activeHand = null;
   let lastAngle = 0;
 
