@@ -117,6 +117,13 @@ $("#WindyButton").click(function () {
 // .addClass("dried");
 //});
 
+function updateImage() {
+  const dropdown = document.getElementsByClassName("Season-Selector");
+  const initialImg = document.getElementById("wintertree");
+  initialImg.src = dropdown.value;
+
+};
+
 
 const tempSlider = document.getElementById("tempSlider");
 const mercury = document.getElementById("mercury");
