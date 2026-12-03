@@ -254,6 +254,16 @@ body.night {
     }
 }
 
+@keyframes cool {
+    0% {
+        background-color: var(--animation-start-color, #ffffff00);
+    }
+
+    100% {
+        background-color: rgb(0, 136, 255);
+    }
+}
+
 .ground {
     background-color: #006912;
     position: fixed;
@@ -277,6 +287,11 @@ body.night {
     animation-duration: 4s;
 }
 
+.lake.temperate {
+    background-color: rgb(0, 136, 255);
+    animation-name: cool;
+    animation-duration: 4s;
+}
 .ground2 {
     position: fixed;
     bottom: -750px;
@@ -306,6 +321,16 @@ body.night {
 
     100% {
         background-color: #006912;
+    }
+}
+
+@keyframes cool {
+    0% {
+        background-color: var(--animation-start-color,rgb(188, 236, 255));
+    }
+
+    100% {
+        background-color: rgb(0, 136, 255);
     }
 }
 
@@ -344,6 +369,12 @@ body.night {
     animation-duration: 4s;
 }
 
+.lake.dried {
+    background-color: rgb(97, 159, 97);
+    animation-name: murking;
+    animation-duration: 4s;
+}
+
 @keyframes drying {
     0% {
         background-color: var(--animation-start-color, #006912);
@@ -351,6 +382,17 @@ body.night {
 
     100% {
         background-color: #E4DC8A;
+    }
+
+}
+
+@keyframes murking {
+    0% {
+        background-color: var(--animation-start-color, rgb(0, 136, 255));
+    }
+
+    100% {
+        background-color: rgb(97, 159, 97);
     }
 
 }
@@ -367,6 +409,12 @@ body.night {
     animation-duration: 4s;
 }
 
+.lake.cold {
+    background-color:rgb(188, 236, 255);
+    animation-name: frozen;
+    animation-duration:4s;
+}
+
 @keyframes snowing {
     0% {
         background-color: var(--animation-start-color, #006912);
@@ -374,6 +422,17 @@ body.night {
 
     100% {
         background-color: #ffffff;
+    }
+
+}
+
+@keyframes frozen {
+    0% {
+        background-color: var(--animation-start-color, rgb(0, 136, 255));
+    }
+
+    100% {
+        background-color:rgb(188, 236, 255);
     }
 
 }

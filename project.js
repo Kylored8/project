@@ -138,23 +138,23 @@ function updateThermometer() {
   mercury.style.width = `${fillPercent}%`;
   tempValue.textContent = value;
   console.log(value)
-  document.querySelectorAll(".ground, .ground2").forEach((ground) => {
-    ground.style.setProperty(
+  document.querySelectorAll(".ground, .ground2, .lake").forEach((ground) => {
+    ground.style.setProperty( 
       "--animation-start-color",
       getComputedStyle(ground).backgroundColor
     );
   });
 
   if (value < 30) {
-    $(".ground, .ground2")
+    $(".ground, .ground2, .lake")
       .removeClass("temperate dried")
       .addClass("cold");
   } else if (value <= 80) {
-    $(".ground, .ground2")
+    $(".ground, .ground2, .lake")
       .removeClass("cold dried")
       .addClass("temperate");
   } else {
-    $(".ground, .ground2")
+    $(".ground, .ground2, .lake")
       .removeClass("cold temperate")
       .addClass("dried");
   }
