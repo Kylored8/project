@@ -118,10 +118,7 @@ $("#WindyButton").click(function () {
 //});
 
 function updateImage() {
-  const dropdown = document.getElementsByClassName("Season-Selector");
-  const initialImg = document.getElementById("wintertree");
-  initialImg.src = dropdown.value;
-
+  document.getElementById("wintertree").src = document.getElementById("seasons").value;
 };
 
 
@@ -139,7 +136,7 @@ function updateThermometer() {
   tempValue.textContent = value;
   console.log(value)
   document.querySelectorAll(".ground, .ground2, .lake").forEach((ground) => {
-    ground.style.setProperty( 
+    ground.style.setProperty(
       "--animation-start-color",
       getComputedStyle(ground).backgroundColor
     );

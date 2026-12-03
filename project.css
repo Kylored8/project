@@ -292,6 +292,7 @@ body.night {
     animation-name: cool;
     animation-duration: 4s;
 }
+
 .ground2 {
     position: fixed;
     bottom: -750px;
@@ -326,7 +327,7 @@ body.night {
 
 @keyframes cool {
     0% {
-        background-color: var(--animation-start-color,rgb(188, 236, 255));
+        background-color: var(--animation-start-color, rgb(188, 236, 255));
     }
 
     100% {
@@ -410,9 +411,9 @@ body.night {
 }
 
 .lake.cold {
-    background-color:rgb(188, 236, 255);
+    background-color: rgb(188, 236, 255);
     animation-name: frozen;
-    animation-duration:4s;
+    animation-duration: 4s;
 }
 
 @keyframes snowing {
@@ -432,7 +433,7 @@ body.night {
     }
 
     100% {
-        background-color:rgb(188, 236, 255);
+        background-color: rgb(188, 236, 255);
     }
 
 }
