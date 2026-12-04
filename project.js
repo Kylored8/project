@@ -108,14 +108,6 @@ $("#WindyButton").click(function () {
   $("#WindyButton").toggleClass("active");
 });
 
-//const seasonSelect = document.getElementById("seasons");
-//const season = document.getElementById("winter");
-
-//$("#summer").onclick(function () {
-//$(".ground, .ground2")
-//.removeClass("temperate")
-// .addClass("dried");
-//});
 
 function updateImage() {
   document.getElementById("wintertree").src = document.getElementById("seasons").value;
