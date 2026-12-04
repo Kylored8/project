@@ -244,26 +244,6 @@ body.night {
     background-color: rgb(152, 140, 140);
 }
 
-@keyframes thawing {
-    0% {
-        background-color: var(--animation-start-color, #ffffff00);
-    }
-
-    100% {
-        background-color: #006912;
-    }
-}
-
-@keyframes cool {
-    0% {
-        background-color: var(--animation-start-color, #ffffff00);
-    }
-
-    100% {
-        background-color: rgb(0, 136, 255);
-    }
-}
-
 .ground {
     position: fixed;
     inset: 0;
@@ -291,28 +271,6 @@ top:-200px;
     opacity: 1;
     transition: opacity 4s ease;
 }
-
-
-@keyframes thawing {
-    0% {
-        background-color: var(--animation-start-color, #ffffff);
-    }
-
-    100% {
-        background-color: #006912;
-    }
-}
-
-@keyframes cool {
-    0% {
-        background-color: var(--animation-start-color, rgb(188, 236, 255));
-    }
-
-    100% {
-        background-color: rgb(0, 136, 255);
-    }
-}
-
 .thermometer-wrapper {
     position: fixed;
     right: 24px;
@@ -336,46 +294,6 @@ top:-200px;
     background: rgba(235, 248, 255, 0.6);
 }
 
-.ground.dried {
-    background-color: #E4DC8A;
-    animation-name: drying;
-    animation-duration: 4s;
-}
-
-.ground2.dried {
-    background-color: #E4DC8A;
-    animation-name: drying;
-    animation-duration: 4s;
-}
-
-.lake.dried {
-    background-color: rgb(97, 159, 97);
-    animation-name: murking;
-    animation-duration: 4s;
-}
-
-@keyframes drying {
-    0% {
-        background-color: var(--animation-start-color, #006912);
-    }
-
-    100% {
-        background-color: #E4DC8A;
-    }
-
-}
-
-@keyframes murking {
-    0% {
-        background-color: var(--animation-start-color, rgb(0, 136, 255));
-    }
-
-    100% {
-        background-color: rgb(97, 159, 97);
-    }
-
-}
-
 .ground.cold {
     background-color: #ffffff;
     animation-name: snowing;
@@ -387,35 +305,6 @@ top:-200px;
     animation-name: snowing;
     animation-duration: 4s;
 }
-
-.lake.cold {
-    background-color: rgb(188, 236, 255);
-    animation-name: frozen;
-    animation-duration: 4s;
-}
-
-@keyframes snowing {
-    0% {
-        background-color: var(--animation-start-color, #006912);
-    }
-
-    100% {
-        background-color: #ffffff;
-    }
-
-}
-
-@keyframes frozen {
-    0% {
-        background-color: var(--animation-start-color, rgb(0, 136, 255));
-    }
-
-    100% {
-        background-color: rgb(188, 236, 255);
-    }
-
-}
-
 .mercury-fill.cold {
     background: linear-gradient(90deg, #2789d9, #53e2ff 55%, #1da7c9);
 }
