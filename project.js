@@ -135,17 +135,17 @@ function updateThermometer() {
   });
 
   if (value < 30) {
-    $(".ground, .ground2, .lake")
-      .removeClass("temperate dried")
-      .addClass("cold");
+    $("#snowyGround").removeClass("transition").addClass("transitioning");
+    $("#normalGround").removeClass("transitioning").addClass("transition");
+    $("#deadGround").removeClass("transitioning").addClass("transition");
   } else if (value <= 80) {
-    $(".ground, .ground2, .lake")
-      .removeClass("cold dried")
-      .addClass("temperate");
+    $("#normalGround").removeClass("transition").addClass("transitioning");
+    $("#snowyGround").removeClass("transitioning").addClass("transition");
+    $("#deadGround").removeClass("transitioning").addClass("transition");
   } else {
-    $(".ground, .ground2, .lake")
-      .removeClass("cold temperate")
-      .addClass("dried");
+    $("#deadGround").removeClass("transition").addClass("transitioning");
+    $("#normalGround").removeClass("transitioning").addClass("transition");
+    $("#snowyGround").removeClass("transitioning").addClass("transition");
   }
   if (value < 30) {
     $(".mercury-fill, .bulb, .thermometer-input").addClass("cold")
