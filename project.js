@@ -162,11 +162,31 @@ updateThermometer();
   const hourHandle = document.getElementById("hourHandle");
   const minuteHandle = document.getElementById("minuteHandle");
   const timeInput = document.getElementById("timeInput");
+  const sun = document.getElementById("sun");
 
   const SNAP_MINUTES = 5;
   let totalMinutes = 7 * 60;
   let activeHand = null;
   let lastAngle = 0;
+
+  function updateSunPosition(dayMinutes) {
+    const sunriseMinutes = 5 * 60;
+    const sunsetMinutes = 21 * 60;
+//Hides the sun when it is night time
+    if (dayMinutes < sunriseMinutes || dayMinutes >= sunsetMinutes) {
+      sun.classList.add("hidden");
+      return;
+    }
+
+    sun.classList.remove("hidden");
+
+    const daylightProgress = (dayMinutes - 360) / (840);
+    const horizontalPosition = 5 + (daylightProgress * 90);
+    const verticalPosition = 62 - (Math.sin(daylightProgress * Math.PI) * 62);
+
+    sun.style.left = `${horizontalPosition}%`;
+    sun.style.top = `${verticalPosition}%`;
+  }
 
   function buildDial() {
     for (let i = 0; i < 60; i++) {
@@ -218,6 +238,7 @@ updateThermometer();
     const hours12 = hours24 % 12;
 
     updateNightBackground(hours24);
+    updateSunPosition(dayMinutes);
     hourGroup.setAttribute("transform", `rotate(${(hours12 * 30) + (minutes * 0.5)})`);
     minuteGroup.setAttribute("transform", `rotate(${minutes * 6})`);
 
@@ -256,6 +277,7 @@ updateThermometer();
     const minutes = dayMinutes % 60;
 
     updateNightBackground(hours24);
+    updateSunPosition(dayMinutes);
     hourGroup.setAttribute("transform", `rotate(${(hours24 % 12) * 30 + minutes * 0.5})`);
     minuteGroup.setAttribute("transform", `rotate(${minutes * 6})`);
     timeInput.value = `${String(hours24).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;

@@ -256,6 +256,17 @@ top:-200px;
         object-position: center bottom;
 }
 
+#sun {
+    position: fixed;
+    z-index: 0;
+    width: 400px;
+    height: auto;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition-property: left, top;
+    transition-duration: 0.25s;
+}
+
 .ground img {
     grid-area: 1 / 1;
     width: 100%;
