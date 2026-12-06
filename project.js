@@ -127,12 +127,7 @@ function updateThermometer() {
   mercury.style.width = `${fillPercent}%`;
   tempValue.textContent = value;
   console.log(value)
-  document.querySelectorAll(".ground, .ground2, .lake").forEach((ground) => {
-    ground.style.setProperty(
-      "--animation-start-color",
-      getComputedStyle(ground).backgroundColor
-    );
-  });
+
 
   if (value < 30) {
     $("#snowyGround").removeClass("transition").addClass("transitioning");

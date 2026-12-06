@@ -304,18 +304,6 @@ top:-200px;
     border-radius: 15px;
     background: rgba(235, 248, 255, 0.6);
 }
-
-.ground.cold {
-    background-color: #ffffff;
-    animation-name: snowing;
-    animation-duration: 4s;
-}
-
-.ground2.cold {
-    background-color: #ffffff;
-    animation-name: snowing;
-    animation-duration: 4s;
-}
 .mercury-fill.cold {
     background: linear-gradient(90deg, #2789d9, #53e2ff 55%, #1da7c9);
 }
